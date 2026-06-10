@@ -4,36 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Superflux — Loans Process Flowchart</title>
+<!-- Brand typography: superflux.in uses Synthese Rounded (BAT Foundry), which is
+     licence-locked to their own server — it can't be copied here. Nunito is the
+     closest free rounded sans, with the same Helvetica/Arial fallback chain the
+     website itself uses. If the page is opened offline, it falls back gracefully. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
-     STYLING — kept entirely self-contained (no external fonts or
-     libraries) so this file works offline, straight from Drive.
+     STYLING — matched to superflux.in's design language:
+     white ground, black ink, pure brand red (#FF0000, sampled
+     from the site logo), flat square edges, rounded sans type.
      ============================================================ */
 
   :root {
     /* One place to change the colour scheme later */
-    --bg: #f6f5f2;
+    --bg: #ffffff;
     --card: #ffffff;
-    --ink: #1d1d1f;
-    --muted: #6e6e73;
-    --accent: #c2410c;        /* burnt orange — stage numbers and highlights */
-    --line: #d6d3cd;          /* connector lines between stages */
-    --badge-bg: #fff7ed;      /* soft amber for pending-decision badges */
-    --badge-border: #fdba74;
-    --milestone: #14532d;     /* deep green for milestone chips */
-    --milestone-bg: #f0fdf4;
-    --toggle-on: #c2410c;
-    --added: #eff6ff;         /* soft blue background for items added by a toggle */
-    --added-border: #93c5fd;
-    --lens-bg: #ede9fe;       /* soft violet for the active perspective pill */
-    --lens-border: #a78bfa;
-    --lens-ink: #5b21b6;
+    --ink: #000000;           /* superflux.in body text is pure black */
+    --muted: #767676;
+    --accent: #ff0000;        /* Superflux brand red — stage numbers and highlights */
+    --line: #000000;          /* flat black borders + connectors, like the site */
+    --soft-line: #e5e5e5;
+    --badge-bg: #ffffff;      /* pending-decision badges: red outline on white */
+    --badge-border: #ff0000;
+    --milestone: #ffffff;     /* milestone chips: white text on brand red */
+    --milestone-bg: #ff0000;
+    --toggle-on: #ff0000;
+    --added: #ffefef;         /* light red tint for items added by a toggle */
+    --added-border: #ffbfbf;
+    --lens-bg: #ff0000;       /* active perspective pill: solid brand red */
+    --lens-border: #ff0000;
+    --lens-ink: #ffffff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Same stack philosophy as superflux.in: rounded sans first, Helvetica/Arial behind it */
+    font-family: "Nunito", Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--ink);
     padding: 32px 16px 80px;
@@ -41,22 +51,23 @@
 
   .wrap { max-width: 760px; margin: 0 auto; }
 
-  header h1 { font-size: 26px; letter-spacing: -0.5px; }
-  header p  { color: var(--muted); margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  /* Site headings use the light weight of the brand font, sized generously */
+  header h1 { font-size: 34px; font-weight: 300; letter-spacing: 0; }
+  header p  { color: var(--ink); margin-top: 10px; font-size: 14px; line-height: 1.6; font-weight: 300; }
 
   /* ---------- Toggle + lens control panel ---------- */
   .controls {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 0;        /* flat square edges, like the website */
     padding: 18px 20px;
     margin: 24px 0 36px;
     position: sticky;        /* stays visible while you scroll the chart */
     top: 12px;
     z-index: 10;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
   }
-  .controls h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+  .controls h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
   .toggle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 18px; }
 
   .toggle {
@@ -84,12 +95,13 @@
   .lens-pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .lens-pill {
     font-size: 13px; font-weight: 600;
-    border: 1px solid var(--line); border-radius: 999px;
-    background: #fff; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 0;   /* square, site-style */
+    background: #fff; color: var(--ink);
     padding: 5px 14px; cursor: pointer; user-select: none;
+    font-family: inherit;
     transition: all 0.12s;
   }
-  .lens-pill:hover { border-color: var(--lens-border); }
+  .lens-pill:hover { border-color: var(--accent); color: var(--accent); }
   .lens-pill.active {
     background: var(--lens-bg); border-color: var(--lens-border); color: var(--lens-ink);
   }
@@ -98,7 +110,7 @@
   .stage {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 0;        /* flat square cards, like the website */
     padding: 18px 22px;
     position: relative;
   }
@@ -116,27 +128,27 @@
     font-size: 12px; font-weight: 700; color: var(--accent);
     letter-spacing: 1px;
   }
-  .stage-title { font-size: 17px; font-weight: 650; }
+  .stage-title { font-size: 17px; font-weight: 700; }
   .stage-owner { font-size: 12.5px; color: var(--muted); margin-left: auto; }
 
   .milestone-chip {
     font-size: 11px; font-weight: 700; color: var(--milestone);
-    background: var(--milestone-bg); border: 1px solid #bbf7d0;
-    padding: 2px 8px; border-radius: 999px; letter-spacing: 0.5px;
+    background: var(--milestone-bg); border: 1px solid var(--milestone-bg);
+    padding: 2px 8px; border-radius: 0; letter-spacing: 1px;
   }
 
-  /* Pending-decision badges, e.g. "💰 Fee not yet agreed" */
+  /* Pending-decision badges, e.g. "💰 Fee not yet agreed" — red outline on white */
   .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .badge {
     font-size: 12px; font-weight: 600;
     background: var(--badge-bg); border: 1px solid var(--badge-border);
-    color: #9a3412; padding: 3px 10px; border-radius: 999px;
+    color: var(--accent); padding: 3px 10px; border-radius: 0;
   }
 
   .stage ul { list-style: none; margin-top: 12px; }
   .stage li {
     font-size: 13.5px; line-height: 1.5; padding: 5px 0 5px 22px;
-    position: relative; color: #333;
+    position: relative; color: var(--ink);
   }
   .stage li::before {
     content: "•"; position: absolute; left: 8px; color: var(--accent);
@@ -145,7 +157,7 @@
      so it's obvious what the toggle added */
   .stage li.added {
     background: var(--added); border: 1px solid var(--added-border);
-    border-radius: 8px; padding-left: 26px; margin: 3px 0;
+    border-radius: 0; padding-left: 26px; margin: 3px 0;
   }
   .stage li.added::before { left: 12px; }
 
@@ -159,7 +171,7 @@
     <h1>Loans Process — Interactive Flowchart</h1>
     <p>The full lifecycle of an artefact loan, from first email to archive. Flip the toggles to match the
     loan you're working on — steps appear and disappear downstream, and anything still undecided
-    (like the fee) follows the chart down as an amber badge until the stage where it resolves.
+    (like the fee) follows the chart down as a red badge until the stage where it resolves.
     Pick a <strong>perspective</strong> to see the flow through one team's eyes only — contractual,
     condition &amp; packing, digital assets, logistics, or comms.</p>
   </header>
